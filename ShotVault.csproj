@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ShotVault</RootNamespace>
+    <AssemblyName>ShotVault</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\ShotVault.ico</ApplicationIcon>
+    <!-- The project intentionally uses DllImport for Win32 APIs so it can remain safe-code-only.
+         LibraryImport would require AllowUnsafeBlocks for several ref-struct signatures. -->
+    <NoWarn>$(NoWarn);SYSLIB1054</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.8" />
+  </ItemGroup>
+
+  <!-- Drop ffmpeg.exe into the "Tools" folder next to this .csproj.
+       It will be copied next to the built exe automatically (if present). -->
+  <ItemGroup>
+    <None Include="Tools\ffmpeg.exe" Condition="Exists('Tools\ffmpeg.exe')">
+      <Link>ffmpeg.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

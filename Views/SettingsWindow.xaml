@@ -1,0 +1,101 @@
+<Window x:Class="ShotVault.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="clr-namespace:ShotVault.Converters"
+        Title="Settings" Height="600" Width="600"
+        WindowStyle="None" ResizeMode="NoResize"
+        Background="{StaticResource BgBrush}"
+        TextElement.Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI" WindowStartupLocation="CenterOwner">
+
+    <Window.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
+        <conv:BoolToVisibilityConverter x:Key="InvBoolToVis" Invert="True"/>
+    </Window.Resources>
+
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+        <DockPanel>
+            <!-- Title bar -->
+            <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"
+                    MouseLeftButtonDown="TitleBar_MouseDown">
+                <Grid Height="46">
+                    <TextBlock Text="Settings" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="22,0,0,0"/>
+                    <Button Style="{StaticResource TitleBarCloseButton}" Content="&#x2715;" Click="Close_Click"
+                            HorizontalAlignment="Right" VerticalAlignment="Stretch" ToolTip="Close"/>
+                </Grid>
+            </Border>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="22">
+
+                    <!-- Sources -->
+                    <TextBlock Text="TRACKED SOURCES" FontSize="12" FontWeight="Bold"
+                               Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
+                    <TextBlock Text="Folders ShotVault watches for new screenshots and clips. Default platform sources cannot be renamed or removed."
+                               FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,12" TextWrapping="Wrap"/>
+
+                    <ItemsControl ItemsSource="{Binding Sources}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="12,10"
+                                        Margin="0,0,0,8" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                                    <DockPanel LastChildFill="True">
+                                        <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Enabled, Mode=TwoWay}"
+                                                  VerticalAlignment="Center" Margin="0,0,12,0"
+                                                  ToolTip="Enable or disable this source"/>
+
+                                        <Button DockPanel.Dock="Right" Content="Delete" FontSize="11" Padding="10,5"
+                                                VerticalAlignment="Center" Margin="8,0,0,0"
+                                                Visibility="{Binding IsProtected, Converter={StaticResource InvBoolToVis}}"
+                                                Command="{Binding DataContext.DeleteSourceCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}"/>
+
+                                        <Border DockPanel.Dock="Right" Background="{StaticResource SurfaceAltBrush}" CornerRadius="4"
+                                                Padding="6,2" VerticalAlignment="Center" Margin="8,0,0,0"
+                                                Visibility="{Binding IsProtected, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock Text="DEFAULT" FontSize="9" FontWeight="Bold"
+                                                       Foreground="{StaticResource TextMutedBrush}"/>
+                                        </Border>
+
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                                                       Cursor="Hand" TextTrimming="CharacterEllipsis"
+                                                       MouseLeftButtonUp="SourceName_Click"
+                                                       ToolTip="Click to rename (custom sources only)"/>
+                                            <TextBlock Text="{Binding FolderPath}" FontSize="11" Margin="0,2,0,0"
+                                                       Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Button Content="+ Add Source" Click="AddSource_Click" HorizontalAlignment="Left" Margin="0,4,0,0"/>
+
+                    <!-- General -->
+                    <TextBlock Text="GENERAL" FontSize="12" FontWeight="Bold"
+                               Foreground="{StaticResource TextMutedBrush}" Margin="0,26,0,10"/>
+
+                    <UniformGrid Columns="2" Margin="0,4,0,0">
+                        <Button Content="Rescan library now" Command="{Binding RefreshCommand}" Margin="0,0,5,0"/>
+                        <Button Content="Open data folder" Click="OpenData_Click" Margin="5,0,0,0"/>
+                    </UniformGrid>
+
+                    <TextBlock Text="ShotVault stores its database, thumbnails and settings next to the app in the Data folder."
+                               FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,12,0,0" TextWrapping="Wrap"/>
+
+                    <!-- PrintScreen capture -->
+                    <TextBlock Text="PRINTSCREEN CAPTURE" FontSize="12" FontWeight="Bold"
+                               Foreground="{StaticResource TextMutedBrush}" Margin="0,26,0,10"/>
+                    <CheckBox Content="Capture screenshots saved after PrintScreen (LightShot, etc.)"
+                              IsChecked="{Binding CaptureOnPrintScreen, Mode=TwoWay}"/>
+                    <TextBlock Text="When on, pressing PrintScreen and then SAVING the shot to any folder adds it to your library. Clipboard-only captures (plain PrintScreen or LightShot 'Copy') are ignored."
+                               FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</Window>

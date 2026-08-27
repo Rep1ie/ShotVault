@@ -1,0 +1,54 @@
+<Window x:Class="ShotVault.Views.ShareDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Share" Width="430" SizeToContent="Height"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="False"
+        Background="{StaticResource BgBrush}"
+        TextElement.Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI" WindowStartupLocation="CenterOwner">
+
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+        <DockPanel>
+            <!-- Title bar -->
+            <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"
+                    MouseLeftButtonDown="TitleBar_MouseDown">
+                <Grid Height="44">
+                    <TextBlock Text="Share" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Margin="18,0,0,0"/>
+                    <Button Style="{StaticResource TitleBarCloseButton}" Content="&#x2715;" Click="Close_Click"
+                            HorizontalAlignment="Right" VerticalAlignment="Stretch" ToolTip="Close"/>
+                </Grid>
+            </Border>
+
+            <StackPanel Margin="18">
+                <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="Every option below places this file on your clipboard, so you can paste it with Ctrl+V."
+                           Foreground="{StaticResource TextMutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,6,0,14"/>
+
+                <Button Style="{StaticResource ShareOption}" Click="Copy_Click">
+                    <StackPanel>
+                        <TextBlock Text="Copy to clipboard" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock Text="Copies the image/file so you can paste it (Ctrl+V) into any app."
+                                   Foreground="{StaticResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource ShareOption}" Click="Telegram_Click" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Telegram" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock Text="Copies the file to the clipboard and opens Telegram &#8212; then paste it in a chat with Ctrl+V."
+                                   Foreground="{StaticResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource ShareOption}" Click="Discord_Click" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Discord" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock Text="Copies the file to the clipboard and opens Discord &#8212; then paste it in a chat with Ctrl+V."
+                                   Foreground="{StaticResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</Window>
